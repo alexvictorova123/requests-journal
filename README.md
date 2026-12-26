@@ -16,3 +16,17 @@
 - `main`: проверенная версия;
 - `feature/form`: форма заявки (первый студент);
 - `feature/list`: список, просмотр, изменение и удаление (второй студент).
+
+## Развёртывание
+
+Стенд описан в папке `stand`: контейнер `server` играет роль сервера с SSH,
+рядом работает Jenkins. Нужен Docker с модулем Compose.
+
+    sh stand/up.sh
+
+Работа 3, доставка кода на сервер и запуск службы:
+
+    cd ansible
+    ansible-playbook -i inventory/local.ini deploy.yml --private-key ../stand/keys/id_ed25519
+
+Приложение откроется на http://127.0.0.1:8088.

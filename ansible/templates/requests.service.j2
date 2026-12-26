@@ -1,0 +1,14 @@
+[Unit]
+Description=Журнал заявок на обслуживание техники
+After=network.target
+
+[Service]
+User={{ app_user }}
+WorkingDirectory={{ app_dir }}
+Environment=DB_PATH=/var/lib/requests/requests.db
+EnvironmentFile=/etc/requests.env
+ExecStart={{ app_dir }}/venv/bin/gunicorn --bind 0.0.0.0:{{ app_port }} app:app
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
