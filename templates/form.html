@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>{{ title }}</h1>
+  {% for error in errors %}<p class="error">{{ error }}</p>{% endfor %}
+  <form method="post">
+    <label for="author">ФИО заявителя</label>
+    <input id="author" name="author" maxlength="100" required value="{{ data.author }}">
+    <label for="room">Кабинет</label>
+    <input id="room" name="room" maxlength="20" required value="{{ data.room }}">
+    <div class="row">
+      {% for name, label in [("device", "Техника"), ("priority", "Приоритет"), ("status", "Статус")] %}
+      <div>
+        <label for="{{ name }}">{{ label }}</label>
+        <select id="{{ name }}" name="{{ name }}">
+          {% for value in choices[name] %}<option {% if data[name] == value %}selected{% endif %}>{{ value }}</option>{% endfor %}
+        </select>
+      </div>
+      {% endfor %}
+    </div>
+    <label for="description">Описание неисправности</label>
+    <textarea id="description" name="description" rows="4" maxlength="1000" required>{{ data.description }}</textarea>
+    <p><button class="btn">Сохранить</button> <a class="btn light" href="{{ url_for('index') }}">Отмена</a></p>
+  </form>
+</div>
+{% endblock %}

@@ -5,10 +5,12 @@ from flask import Flask, render_template
 
 import db
 import entries
+import form
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-key")
 app.teardown_appcontext(db.close)
+app.register_blueprint(form.bp)
 app.register_blueprint(entries.bp)
 
 
