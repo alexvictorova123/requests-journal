@@ -1,0 +1,5 @@
+.git
+stand
+ansible
+*.db
+__pycache__
