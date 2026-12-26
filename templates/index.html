@@ -4,5 +4,6 @@
   <h1>Журнал заявок</h1>
   <p>Сотрудник описывает неисправность, а технический отдел ведёт заявку до выполнения.</p>
   <a class="btn" href="{{ url_for('form.create') }}">Создать заявку</a>
+  <a class="btn light" href="{{ url_for('entries.show_all') }}">Список заявок</a>
 </div>
 {% endblock %}

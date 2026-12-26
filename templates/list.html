@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Список заявок{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Список заявок</h1>
+  <table>
+    <tr><th>№</th><th>Заявитель</th><th>Кабинет</th><th>Техника</th><th>Приоритет</th><th>Статус</th><th>Действия</th></tr>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.id }}</td><td>{{ row.author }}</td><td>{{ row.room }}</td><td>{{ row.device }}</td><td>{{ row.priority }}</td><td>{{ row.status }}</td>
+      <td>
+        <a class="btn small" href="{{ url_for('entries.show', entry_id=row.id) }}">Открыть</a>
+        <a class="btn small light" href="{{ url_for('entries.edit', entry_id=row.id) }}">Изменить</a>
+        <form method="post" action="{{ url_for('entries.delete', entry_id=row.id) }}" onsubmit="return confirm('Удалить заявку?')"><button class="btn small danger">Удалить</button></form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">Заявок пока нет</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
