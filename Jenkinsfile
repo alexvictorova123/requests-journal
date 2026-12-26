@@ -36,5 +36,22 @@ pipeline {
                 '''
             }
         }
+        stage('Развёртывание на сервере') {
+            steps {
+                sh 'docker save --output image.tar "$IMAGE"'
+                withCredentials([sshUserPrivateKey(credentialsId: 'server-ssh', keyFileVariable: 'KEY')]) {
+                    dir('ansible') {
+                        sh '''
+                            ansible-playbook -i inventory/jenkins.ini deploy_image.yml \\
+                                --private-key "$KEY" \\
+                                --extra-vars "image=$IMAGE archive=$WORKSPACE/image.tar"
+                        '''
+                    }
+                }
+            }
+        }
+    }
+    post {
+        always { sh 'rm -f image.tar' }
     }
 }
