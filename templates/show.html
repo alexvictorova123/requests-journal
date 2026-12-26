@@ -12,6 +12,6 @@
     <tr><th>Статус</th><td>{{ row.status }}</td></tr>
     <tr><th>Описание</th><td>{{ row.description }}</td></tr>
   </table>
-  <p><a class="btn light" href="{{ url_for('entries.show_all') }}">К списку</a></p>
+  <p><a class="btn" href="{{ url_for('entries.edit', entry_id=row.id) }}">Изменить</a> <a class="btn light" href="{{ url_for('entries.show_all') }}">К списку</a></p>
 </div>
 {% endblock %}
