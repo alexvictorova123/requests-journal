@@ -1,0 +1,36 @@
+# Стенд: "сервер" для Ansible и Jenkins. Запуск: sh up.sh
+name: uitiia
+services:
+  server:
+    build: server
+    hostname: server
+    privileged: true
+    cgroup: host
+    tmpfs: [/run, /run/lock]
+    volumes:
+      - ./keys:/keys:ro
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+      - server-docker:/var/lib/docker
+    ports:
+      - "127.0.0.1:2222:22"
+      - "127.0.0.1:8088:8080"
+      - "127.0.0.1:8090:8090"
+  jenkins:
+    build: jenkins
+    user: root
+    environment:
+      JENKINS_PASSWORD: ${JENKINS_PASSWORD:?задайте пароль в файле .env}
+      REPO_URL: ${REPO_URL:-file:///repo}
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: "*"
+    volumes:
+      - ./keys:/keys:ro
+      - ../:/repo:ro
+      - jenkins-home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "127.0.0.1:8081:8080"
+volumes:
+  server-docker:
+  jenkins-home:

@@ -1,0 +1,38 @@
+jenkins:
+  systemMessage: "Стенд для самостоятельных работ 4 и 5"
+  numExecutors: 1
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: ${JENKINS_PASSWORD}
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - basicSSHUserPrivateKey:
+              scope: GLOBAL
+              id: server-ssh
+              username: deploy
+              privateKeySource:
+                directEntry:
+                  privateKey: ${readFile:/keys/id_ed25519}
+jobs:
+  - script: |
+      pipelineJob('requests-app') {
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url(System.getenv('REPO_URL')) }
+                branch('main')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+      }
