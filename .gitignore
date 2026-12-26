@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+*.db
+*.tar
+stand/keys/
+stand/.env
