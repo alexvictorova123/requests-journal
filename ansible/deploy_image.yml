@@ -1,0 +1,57 @@
+# Доставка готового Docker-образа на сервер и запуск контейнера.
+# Параметры image и archive передаёт Jenkins.
+- name: Развёртывание Docker-образа
+  hosts: server
+  become: true
+  vars:
+    container: requests-app
+    app_port: 8090
+    remote_archive: /tmp/requests-image.tar
+  tasks:
+    - name: Установить Docker
+      ansible.builtin.apt:
+        name: docker.io
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Запустить службу Docker
+      ansible.builtin.systemd_service:
+        name: docker
+        enabled: true
+        state: started
+
+    - name: Передать архив с образом
+      ansible.builtin.copy:
+        src: "{{ archive }}"
+        dest: "{{ remote_archive }}"
+        mode: "0600"
+
+    - name: Загрузить образ
+      ansible.builtin.command: docker load --input {{ remote_archive }}
+      changed_when: true
+
+    - name: Удалить предыдущий контейнер
+      ansible.builtin.command: docker rm --force {{ container }}
+      register: removed
+      changed_when: removed.stdout | length > 0
+      failed_when: false
+
+    - name: Запустить новый контейнер
+      ansible.builtin.command: >
+        docker run --detach --name {{ container }} --restart unless-stopped
+        --publish {{ app_port }}:8000 --volume requests-data:/data {{ image }}
+      changed_when: true
+
+    - name: Проверить, что приложение отвечает
+      ansible.builtin.uri:
+        url: "http://127.0.0.1:{{ app_port }}/health"
+      register: health
+      until: health.status == 200
+      retries: 15
+      delay: 2
+
+    - name: Удалить архив
+      ansible.builtin.file:
+        path: "{{ remote_archive }}"
+        state: absent
