@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Заявка № {{ row.id }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Заявка № {{ row.id }}</h1>
+  <table>
+    <tr><th>Создана</th><td>{{ row.created_at }}</td></tr>
+    <tr><th>Заявитель</th><td>{{ row.author }}</td></tr>
+    <tr><th>Кабинет</th><td>{{ row.room }}</td></tr>
+    <tr><th>Техника</th><td>{{ row.device }}</td></tr>
+    <tr><th>Приоритет</th><td>{{ row.priority }}</td></tr>
+    <tr><th>Статус</th><td>{{ row.status }}</td></tr>
+    <tr><th>Описание</th><td>{{ row.description }}</td></tr>
+  </table>
+  <p><a class="btn light" href="{{ url_for('entries.show_all') }}">К списку</a></p>
+</div>
+{% endblock %}
