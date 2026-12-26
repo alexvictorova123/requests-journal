@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Журнал заявок{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><b>Журнал заявок на обслуживание техники</b><a href="{{ url_for('index') }}">Главная</a>{% block menu %}{% endblock %}</header>
+<main>
+  {% for message in get_flashed_messages() %}<p class="note">{{ message }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>
